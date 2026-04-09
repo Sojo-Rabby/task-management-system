@@ -19,7 +19,8 @@ The project focuses on clean code structure, maintainability, and basic reliabil
 - Laravel 12
 - Blade templating
 - Eloquent ORM
-- SQLite (default local setup)
+- MySQL (default application database)
+- SQL export/import support (`database/task-management-system.sql`)
 - PHPUnit (feature + unit tests)
 - Tailwind CSS (via Laravel Vite pipeline)
 
@@ -45,17 +46,34 @@ php artisan key:generate
 
 > On non-Windows systems, use `cp .env.example .env`.
 
-### 3) Database setup and migration
+### 3) Database setup (MySQL)
 
-This project defaults to SQLite in `.env.example`.
+This project is configured to use **MySQL** in `.env.example`.
 
-Create the SQLite file if it does not exist:
+Create a MySQL database (example):
 
-```bash
-type nul > database\database.sqlite
+```sql
+CREATE DATABASE task_management_system;
 ```
 
-Run migrations:
+Make sure your `.env` DB credentials are correct:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_management_system
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+If you have the SQL export file at `database/task-management-system.sql`, import it:
+
+```bash
+mysql -u root -p task_management_system < database/task-management-system.sql
+```
+
+If you are not importing the SQL file, run migrations instead:
 
 ```bash
 php artisan migrate
@@ -123,6 +141,8 @@ The project includes a reliability-focused baseline test suite.
 ```bash
 php artisan test
 ```
+
+> Tests run on in-memory SQLite (configured in `phpunit.xml`) and do not affect your MySQL database.
 
 Current result: **all tests passing**.
 
